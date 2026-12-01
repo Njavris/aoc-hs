@@ -9,13 +9,11 @@ main :: IO ()
 main = do
   input <- getArgs >>= readFile . fromMaybe "input.txt" . listToMaybe
   let
-    numbers = group . sort . map (read :: String -> Int) . lines
-    counts = map (\n -> (head n, length n)) . numbers
-    countsDwn = sortOn (Down . snd) . counts
-    countsUp = sortOn snd . counts
-    answer = product . fst . unzip . (take 3) 
-    partOne = answer $ countsDwn input
-    partTwo = answer $ countsUp input
+    parsed = group . sort . map (read :: String -> Int) . lines
+    counts = map (\n -> (head n, length n)) . parsed
+    partOne = sortOn (Down . snd) . counts
+    partTwo = sortOn snd . counts
+    mulTop = product . fst . unzip . (take 3) 
 
-  putStrLn $ ("part One: " ++) $ show partOne
-  putStrLn $ ("part Two: " ++) $ show partTwo
+  putStrLn $ ("part One: " ++) $ show $ mulTop $ partOne input
+  putStrLn $ ("part Two: " ++) $ show $ mulTop $ partTwo input
