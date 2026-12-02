@@ -9,7 +9,6 @@ import Data.Ord (Down(..))
 precalc :: Map (Char, Char) Int
 precalc = Map.fromList [(p, calcDist p) | p <- lst]
   where 
-    start = Map.empty :: Map (Char, Char) Int
     wyp = "roygbv"
     calcDist (a,b) = if dist > 0 then dist else dist + length wyp
       where
@@ -31,7 +30,6 @@ main = do
                  Just v -> v
                  Nothing -> error $ ("Unexpected: " ++) $ show k
 
-    
     prog = ['r'] ++ normalInput
     partOne = sum $ map lkup $ zip prog $ drop 1 prog
 
